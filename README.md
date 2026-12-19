@@ -1,4 +1,4 @@
-# iDroid-rs
+# macdroid
 
 iOS and macOS on Android, in Rust, drawn with **wgpu**, with a built-in **Wayland** compositor.
 
