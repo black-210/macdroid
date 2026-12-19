@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+[package]
+name = "idroid-session"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Sessions: iOS on ikernel, macOS on Hayate, Linux apps on the Wayland compositor; setup checks and firmware preparation"
+
+[dependencies]
+log.workspace = true
+libc.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+idroid-panel = { path = "../idroid-panel" }
+idroid-firmware = { path = "../idroid-firmware" }
+idroid-compositor = { path = "../idroid-compositor" }
+
+[target.'cfg(all(target_os = "android", target_arch = "aarch64"))'.dependencies]
+hayate-vm = { path = "../hayate-vm" }

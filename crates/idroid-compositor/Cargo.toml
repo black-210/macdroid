@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+[package]
+name = "idroid-compositor"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "A pure-Rust Wayland compositor for Android apps: shm surfaces, xdg-shell, subsurfaces, seat (touch, pointer, keyboard)"
+
+[dependencies]
+log.workspace = true
+libc.workspace = true
+memmap2.workspace = true
+wayland-server = "0.31"
+wayland-protocols = { version = "0.32", features = ["server"] }

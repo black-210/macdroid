@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# The HPKE open of an IPSW AEA archive key, from OneiOS's oneios-image (akshaynexus/OneiOS 7a16b4b,
+# tools/oneios-tool/crates/oneios-image/src/aea_decrypt.rs, MIT).
+[package]
+name = "aea-key"
+version.workspace = true
+edition.workspace = true
+license = "MIT"
+
+[dependencies]
+base64 = "0.22"
+serde_json.workspace = true
+hpke = { version = "0.12", default-features = false, features = ["alloc", "p256"] }
+p256 = { version = "0.13", default-features = false, features = ["pkcs8", "pem", "std"] }

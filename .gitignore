@@ -1,0 +1,7 @@
+/target
+/idroid-data
+*.ipsw
+*.ipsw.part
+*.dmg.aea
+*.im4p
+*.keystore

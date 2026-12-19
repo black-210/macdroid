@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+[package]
+name = "idroid-render"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "wgpu textures streamed from guest frames (iOS panel, macOS GPU, Wayland surfaces)"
+
+[dependencies]
+wgpu.workspace = true
+log.workspace = true

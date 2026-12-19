@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+[package]
+name = "wayland-demo"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "A small Wayland client (shm, xdg-shell, touch and pointer) that ships in the APK to show the compositor working"
+
+[dependencies]
+libc.workspace = true
+memmap2.workspace = true
+wayland-client = "0.31"
+wayland-protocols = { version = "0.32", features = ["client"] }
+
+[[bin]]
+name = "idroid-wayland-demo"
+path = "src/main.rs"
+
+[lib]
+path = "src/lib.rs"
+
+[dev-dependencies]
+idroid-compositor = { path = "../idroid-compositor" }

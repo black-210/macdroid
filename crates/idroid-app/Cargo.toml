@@ -1,0 +1,39 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+[package]
+name = "idroid-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "The iDroid-rs Android app: a NativeActivity drawn with wgpu and egui"
+
+[lib]
+name = "idroid"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+log.workspace = true
+wgpu.workspace = true
+egui.workspace = true
+egui-wgpu.workspace = true
+egui-winit.workspace = true
+winit.workspace = true
+pollster = "0.4"
+serde.workspace = true
+serde_json.workspace = true
+idroid-render = { path = "../idroid-render" }
+idroid-session = { path = "../idroid-session" }
+idroid-panel = { path = "../idroid-panel" }
+idroid-firmware = { path = "../idroid-firmware" }
+idroid-compositor = { path = "../idroid-compositor" }
+
+[target.'cfg(target_os = "android")'.dependencies]
+android_logger = { version = "0.15", default-features = false }
+winit = { workspace = true, features = ["android-native-activity"] }
+ndk = { version = "0.9", features = ["audio", "api-level-26"] }
+
+[target.'cfg(not(target_os = "android"))'.dependencies]
+env_logger = { version = "0.11", default-features = false }
+
+[[bin]]
+name = "idroid-desktop"
+path = "src/main.rs"
